@@ -1,7 +1,7 @@
 /* Live store URLs. An empty value leaves that download button hidden. */
 window.YK_SITE_CONFIG = Object.freeze({
   apps: Object.freeze({
-    fontly: Object.freeze({ appStoreUrl: 'https://apps.apple.com/app/id6808726720' }),
+    fontly: Object.freeze({ appStoreUrl: 'https://apps.apple.com/app/id6808726720', googlePlayUrl: 'https://play.google.com/store/apps/details?id=ykapps.ist.fontly' }),
     loveloop: Object.freeze({ appStoreUrl: 'https://apps.apple.com/app/id6811555270' }),
     // Empty until Mihrab is live: then 'https://apps.apple.com/app/id6842260449'.
     mihrab: Object.freeze({ appStoreUrl: '' }),

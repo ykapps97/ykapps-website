@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="690" viewBox="0 0 840 690">
+<rect width="840" height="690" fill="#DCE8FD"/>
+<!-- A chat on top, the TypeSwap keyboard below: you type in English, it goes out in Spanish -->
+<g font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif">
+<g transform="translate(70 40)">
+<rect x="0" y="10" width="700" height="250" rx="40" fill="#1F2A33" opacity=".06"/>
+<rect width="700" height="250" rx="40" fill="#FFFFFF"/>
+<rect x="40" y="40" width="330" height="60" rx="24" fill="#F1F3F5"/>
+<text x="64" y="78" font-size="21" fill="#1F2A33">¿Dónde estás? Ya pedimos.</text>
+<rect x="330" y="130" width="330" height="60" rx="24" fill="#1F6FEB"/>
+<text x="356" y="168" font-size="21" fill="#FFFFFF">¿Nos vemos a las ocho?</text>
+<text x="660" y="218" font-size="15" fill="#5F6B77" text-anchor="end">Sent in Spanish</text>
+</g>
+<g transform="translate(70 312)">
+<rect x="0" y="10" width="700" height="340" rx="40" fill="#1F2A33" opacity=".06"/>
+<rect width="700" height="340" rx="40" fill="#E6EAEF"/>
+<rect x="20" y="20" width="660" height="86" rx="26" fill="#FFFFFF"/>
+<rect x="40" y="42" width="112" height="42" rx="21" fill="#D9DEE5"/>
+<text x="62" y="70" font-size="16" font-weight="700" fill="#1F2A33">EN</text>
+<path d="M93 59h22l-5-5M117 69H95l5 5" fill="none" stroke="#1F6FEB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="124" y="70" font-size="16" font-weight="700" fill="#1F2A33">ES</text>
+<text x="172" y="56" font-size="15" fill="#5F6B77">See you at eight?</text>
+<text x="172" y="86" font-size="22" fill="#1F2A33">¿Nos vemos a las ocho?</text>
+<rect x="548" y="44" width="112" height="44" rx="22" fill="#1650B8"/>
+<rect x="548" y="40" width="112" height="44" rx="22" fill="#1F6FEB"/>
+<text x="604" y="68" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Insert</text>
+<g fill="#FFFFFF">
+<rect x="26" y="128" width="56" height="50" rx="10"/><rect x="91" y="128" width="56" height="50" rx="10"/><rect x="156" y="128" width="56" height="50" rx="10"/><rect x="221" y="128" width="56" height="50" rx="10"/><rect x="286" y="128" width="56" height="50" rx="10"/><rect x="351" y="128" width="56" height="50" rx="10"/><rect x="416" y="128" width="56" height="50" rx="10"/><rect x="481" y="128" width="56" height="50" rx="10"/><rect x="546" y="128" width="56" height="50" rx="10"/><rect x="611" y="128" width="56" height="50" rx="10"/>
+<rect x="58" y="192" width="56" height="50" rx="10"/><rect x="123" y="192" width="56" height="50" rx="10"/><rect x="188" y="192" width="56" height="50" rx="10"/><rect x="253" y="192" width="56" height="50" rx="10"/><rect x="318" y="192" width="56" height="50" rx="10"/><rect x="383" y="192" width="56" height="50" rx="10"/><rect x="448" y="192" width="56" height="50" rx="10"/><rect x="513" y="192" width="56" height="50" rx="10"/><rect x="578" y="192" width="56" height="50" rx="10"/>
+<rect x="156" y="256" width="56" height="50" rx="10"/><rect x="221" y="256" width="56" height="50" rx="10"/><rect x="286" y="256" width="56" height="50" rx="10"/><rect x="351" y="256" width="56" height="50" rx="10"/><rect x="416" y="256" width="56" height="50" rx="10"/><rect x="481" y="256" width="56" height="50" rx="10"/>
+</g>
+<g fill="#D9DEE5"><rect x="26" y="256" width="110" height="50" rx="10"/><rect x="566" y="256" width="101" height="50" rx="10"/></g>
+<g font-size="22" fill="#1F2A33" text-anchor="middle">
+<text x="54" y="161">q</text><text x="119" y="161">w</text><text x="184" y="161">e</text><text x="249" y="161">r</text><text x="314" y="161">t</text><text x="379" y="161">y</text><text x="444" y="161">u</text><text x="509" y="161">i</text><text x="574" y="161">o</text><text x="639" y="161">p</text>
+<text x="86" y="225">a</text><text x="151" y="225">s</text><text x="216" y="225">d</text><text x="281" y="225">f</text><text x="346" y="225">g</text><text x="411" y="225">h</text><text x="476" y="225">j</text><text x="541" y="225">k</text><text x="606" y="225">l</text>
+<text x="184" y="289">z</text><text x="249" y="289">x</text><text x="314" y="289">c</text><text x="379" y="289">v</text><text x="444" y="289">b</text><text x="509" y="289">n</text>
+</g>
+</g>
+</g>
+</svg>

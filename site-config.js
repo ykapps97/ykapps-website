@@ -2,6 +2,8 @@
 window.YK_SITE_CONFIG = Object.freeze({
   apps: Object.freeze({
     fontly: Object.freeze({ appStoreUrl: 'https://apps.apple.com/app/id6808726720' }),
-    loveloop: Object.freeze({ appStoreUrl: 'https://apps.apple.com/app/id6811555270' })
+    loveloop: Object.freeze({ appStoreUrl: 'https://apps.apple.com/app/id6811555270' }),
+    // Empty until Mihrab is live: then 'https://apps.apple.com/app/id6842260449'.
+    mihrab: Object.freeze({ appStoreUrl: '' })
   })
 });

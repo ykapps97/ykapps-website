@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="690" viewBox="0 0 840 690">
+<rect width="840" height="690" fill="#DCE6DE"/>
+<!-- The day as a sky: the arc, the sun at Asr, the passed prayers lit -->
+<g transform="translate(70 56)">
+<rect x="8" y="14" width="700" height="392" rx="40" fill="#12251D" opacity=".08"/>
+<rect width="700" height="392" rx="40" fill="#2C352F"/>
+<g fill="#E5E7E4"><circle cx="96" cy="70" r="2.2" opacity=".7"/><circle cx="180" cy="44" r="1.6" opacity=".5"/><circle cx="560" cy="58" r="2" opacity=".6"/><circle cx="636" cy="104" r="1.6" opacity=".45"/><circle cx="420" cy="36" r="1.4" opacity=".4"/></g>
+<path d="M70 318 A280 230 0 0 1 630 318" fill="none" stroke="#9C9E9B" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+<line x1="70" y1="318" x2="630" y2="318" stroke="#E5E7E4" stroke-opacity=".12" stroke-width="2"/>
+<circle cx="70" cy="318" r="10" fill="#E5E7E4"/>
+<circle cx="350" cy="88" r="10" fill="#E5E7E4"/>
+<circle cx="514" cy="138" r="36" fill="#E5E7E4" opacity=".12"/>
+<circle cx="514" cy="138" r="22" fill="#E5E7E4"/>
+<circle cx="630" cy="318" r="10" fill="none" stroke="#9C9E9B" stroke-width="2.5"/>
+<path d="M176 236a22 22 0 1 0 15 38a18 18 0 0 1-15-38z" fill="#9C9E9B"/>
+</g>
+<!-- The five times -->
+<g transform="translate(70 486)" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">
+<rect width="700" height="150" rx="32" fill="#212A24"/>
+<g fill="#9C9E9B" font-size="19"><text x="90" y="62">Fajr</text><text x="230" y="62" fill="#E5E7E4">Dhuhr</text><text x="370" y="62">Asr</text><text x="510" y="62">Maghrib</text><text x="640" y="62">Isha</text></g>
+<g fill="#C2C5C1" font-size="27"><text x="90" y="106">05:40</text><text x="230" y="106" fill="#E5E7E4" font-weight="600">12:38</text><text x="370" y="106">16:10</text><text x="510" y="106">17:56</text><text x="640" y="106">19:29</text></g>
+<g transform="translate(90 28)" fill="#E5E7E4"><rect x="-5" y="-5" width="10" height="10"/><rect x="-5" y="-5" width="10" height="10" transform="rotate(45)"/></g>
+<circle cx="230" cy="28" r="6" fill="none" stroke="#E5E7E4" stroke-width="2"/>
+</g>
+</svg>

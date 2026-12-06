@@ -38,6 +38,16 @@
       link.hidden = false;
     } catch (_) { /* Leave an invalid or unfinished URL unpublished. */ }
   });
+  document.querySelectorAll('[data-google-play]').forEach(link => {
+    const value = window.YK_SITE_CONFIG?.apps?.[link.dataset.googlePlay]?.googlePlayUrl;
+    if (typeof value !== 'string' || !value) return;
+    try {
+      const url = new URL(value);
+      if (url.protocol !== 'https:' || url.hostname !== 'play.google.com') return;
+      link.href = url.href;
+      link.hidden = false;
+    } catch (_) { /* Leave an invalid or unfinished URL unpublished. */ }
+  });
 
   async function copyText(text) {
     try {

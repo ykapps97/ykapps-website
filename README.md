@@ -1,47 +1,43 @@
 # YK Apps website
 
-## Open the website
+Static site for [www.ykapps.ist](https://www.ykapps.ist/). Plain HTML, CSS and JavaScript with no build step. Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
 
-Extract the ZIP and open `yk-apps-website/index.html`. Keep the assets and other files together. No build step, server, installation or remote font is required for the local preview.
+## Run it locally
 
-To deploy, upload the contents of `yk-apps-website` to your hosting public directory. The `docs` directory is for local reference and is not needed on the live site. No live website or native app is changed by opening this package.
+```bash
+python3 -m http.server 4173
+```
 
-## Brand
+Then open http://localhost:4173.
 
-The primary colours are electric mint #00FF9C and ink #12251D. Pale green #B6FFA1, pale yellow #FEFFA7 and yellow #FFE700 are supporting colours. A darker green is used for readable links. Logo artwork is intentionally one colour on light or mint backgrounds; a reversed variant uses mint and white on dark surfaces.
+## Design
 
-The selected split-stroke YK mark is preserved. The rounded Apps lettering is redrawn from the supplied lettering reference. All logo masters are vector outlines, with no embedded bitmap or font dependency. The site typography remains the same native system-font stack. No font files are included.
+- Paper `#f1f0ec`, ink `#111110` and near-black `#0b0b0b`, with a grain texture (`assets/img/grain.png`) on dark surfaces.
+- Type: Red Hat Display for headings and labels, Red Hat Text for body copy, Poiret One for display lines. The fonts are self-hosted in `assets/fonts` (SIL Open Font License), so the site makes no request to Google.
+- Buttons are pill outlines. Each app is shown as a tall pill with its icon and a blurred glow of the icon behind it.
+- The homepage hero is a blurred photo of Istanbul with a focus frame that moves over each app icon (`script.js`). The footer carries a night photo of Galata and the Bosphorus.
 
-The supplied Fontly icon is unchanged.
+## Brand files
+
+- `assets/brand`: wordmark and YK mark in white and black, plus the app icon as SVG.
+- Root: `favicon.ico`, `favicon.svg`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` and the social image `og-image.jpg`.
+- `assets/apps`: app icons. `<app>.png` (512 px) is used on the site; `<app>-icon.png` is the 1024 px master.
 
 ## Pages
 
-- `index.html`: company homepage.
-- `apps.html`: app directory. Add future apps here, not to the shared footer.
-- `fontly.html`: Fontly and its contextual help links.
-- `fontly-support.html`, `fontly-privacy.html`, `fontly-terms.html`, `fontly-subscriptions.html`, `fontly-data.html`: app-specific pages.
-- `company.html`, `privacy.html`, `support.html`, `legal.html`: company information.
+- `index.html`: homepage (hero, apps, how we build, contact).
+- `apps.html`: all apps. `legal.html`: every policy page in one place.
+- `<app>.html` with `<app>-support`, `-privacy`, `-terms`, `-subscriptions` and `-data` pages for Fontly, Loveloop, Mihrab, TypeSwap and Sapore.
+- `company.html`, `privacy.html` (website privacy), `support.html`, `404.html`.
 
-Friendly URL folders and older URL aliases remain included. On a plain static server, the `.html` files work directly. `_headers` and `_redirects` are optional host-specific configuration files.
+Friendly URL folders (`sapore/index.html` and so on) and old URLs redirect to the `.html` pages.
 
-## App Store destination
+## Store links
 
-Set the real Fontly App Store URL in `site-config.js`. The download link remains hidden until a valid `https://apps.apple.com/` destination is supplied. No fictitious listing has been inserted.
+Set App Store and Google Play URLs in `site-config.js`. A download button stays hidden until its URL is filled in.
 
-## Add another app
+## Add an app
 
-Duplicate an `.app-listing-card` in `apps.html`, update its name, description, icon and link, then add its product and policy pages. Update the support selector and sitemap as needed. Shared navigation and footer do not need app-specific entries.
-
-## Interactive features
-
-The support form creates a message in the visitor's email app. It does not send a ticket from the website. The web sketchpad supports drawing, three pen colours, undo, clear, a sample letter and PNG export. It does not generate fonts or communicate with Fontly. Drawings remain in the current browser tab.
-
-## Document scope
-
-App policy pages use reader-facing wording without editorial banners. Their content describes a proposed operating model for account access, content processing, diagnostics and Apple purchases. The native app and backend have not been inspected or modified. Account-deletion copy does not create an account-deletion endpoint or in-app control. Website code, app behaviour and App Store configuration are separate.
-
-## Images and logo kit
-
-`assets/brand` includes SVG and transparent PNG horizontal, stacked and monogram versions, plus profile images. Horizontal PNGs are 3000 pixels wide. Profile images are 2048 x 2048 pixels. Use `yk-apps-profile-mint.png` for the monogram on mint or `yk-apps-profile-with-name.png` for the complete company name. The spacing leaves room for circular cropping.
-
-Open `docs/BRAND-PREVIEW.html` to see the logo system. Website screenshots are in `docs/previews`. Source links for the Apple instructions are in `docs/APPLE-REFERENCES.md`.
+1. Add the icon as `assets/apps/<app>.png` (512 px).
+2. Copy an existing app page and its five policy pages, then change the copy.
+3. Add a pill to `index.html` and `apps.html`, a spot to the hero list in `script.js` and an `<img class="hi">` pair in the hero, a group to `legal.html`, an option to the support form in `support.html`, and the URLs to `sitemap.xml` and `_redirects`.

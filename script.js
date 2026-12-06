@@ -110,7 +110,7 @@
   document.querySelectorAll('[data-drawing-controls]').forEach(el => { el.hidden = false; });
   const status = document.querySelector('#pad-status');
   const undo = document.querySelector('[data-undo]');
-  let strokes = [], active = null, selectedColor = '#12251D', ratio = 1;
+  let strokes = [], active = null, selectedColor = '#111110', ratio = 1;
   const logicalWidth = 640, logicalHeight = 400;
   let pointerId = null;
   function drawStroke(stroke) {
@@ -181,7 +181,7 @@
     const exportCanvas = document.createElement('canvas');
     exportCanvas.width = 1280; exportCanvas.height = 800;
     const context = exportCanvas.getContext('2d');
-    context.fillStyle = '#FCFFF8'; context.fillRect(0,0,1280,800);
+    context.fillStyle = '#FFFFFF'; context.fillRect(0,0,1280,800);
     context.drawImage(canvas,0,0,1280,800);
     exportCanvas.toBlob(blob => {
       if (!blob) { status.textContent = 'The sketch could not be saved. Please try again.'; return; }
@@ -194,4 +194,62 @@
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(canvas.parentElement);
   else window.addEventListener('resize', resize);
   resize();
+})();
+
+/* Homepage hero: a focus frame that finds each app over the blurred skyline. */
+(function () {
+  'use strict';
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var label = hero.querySelector('.frame-label');
+  if (!label) return;
+  var spots = [
+    { name: 'Fontly', status: 'Out now', d: [30, 30], m: [78, 18] },
+    { name: 'Loveloop', status: 'Out now', d: [47, 21], m: [52, 32] },
+    { name: 'Mihrab', status: 'Coming soon', d: [40, 60], m: [86, 44] },
+    { name: 'TypeSwap', status: 'Coming soon', d: [68, 15], m: [24, 42] },
+    { name: 'Sapore', status: 'On Google Play', d: [56, 67], m: [60, 50] }
+  ];
+  var mq = window.matchMedia('(max-width: 720px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var auto = true, step = 0, raf = 0, resume = 0;
+  function box() { return mq.matches ? { ww: 32, wh: 24 } : { ww: 17, wh: 50 }; }
+  function pos(s) { return mq.matches ? s.m : s.d; }
+  function set(mx, my, f) {
+    hero.style.setProperty('--mx', mx.toFixed(1) + '%');
+    hero.style.setProperty('--my', my.toFixed(1) + '%');
+    label.textContent = f >= 0 ? spots[f].name + ' · ' + spots[f].status : 'Searching…';
+    hero.classList.toggle('found', f >= 0);
+  }
+  function windowFor(i) {
+    var b = box(), p = pos(spots[i]);
+    return [Math.max(1, Math.min(99 - b.ww, p[0] - b.ww / 2)), Math.max(3, Math.min(97 - b.wh, p[1] - b.wh / 2))];
+  }
+  function goTo(i) { var w = windowFor(i); set(w[0], w[1], i); }
+  function focusAt(mx, my) {
+    var b = box(), best = -1, bestD = 1e9;
+    spots.forEach(function (s, i) {
+      var p = pos(s);
+      if (p[0] >= mx && p[0] <= mx + b.ww && p[1] >= my && p[1] <= my + b.wh) {
+        var dx = p[0] - (mx + b.ww / 2), dy = p[1] - (my + b.wh / 2), d = dx * dx + dy * dy;
+        if (d < bestD) { bestD = d; best = i; }
+      }
+    });
+    return best;
+  }
+  goTo(0);
+  if (mq.addEventListener) mq.addEventListener('change', function () { goTo(step); });
+  else if (mq.addListener) mq.addListener(function () { goTo(step); });
+  if (!reduce) setInterval(function () { if (auto && !document.hidden) { step = (step + 1) % spots.length; goTo(step); } }, 3000);
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  hero.addEventListener('mouseenter', function () { if (mq.matches) return; clearTimeout(resume); auto = false; hero.classList.remove('auto'); });
+  hero.addEventListener('mouseleave', function () { clearTimeout(resume); resume = setTimeout(function () { auto = true; hero.classList.add('auto'); }, 1500); });
+  hero.addEventListener('mousemove', function (e) {
+    if (mq.matches) return;
+    var r = hero.getBoundingClientRect(), b = box();
+    var x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    var mx = Math.max(1, Math.min(99 - b.ww, x - b.ww / 2)), my = Math.max(3, Math.min(97 - b.wh, y - b.wh / 2));
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { var f = focusAt(mx, my); if (f >= 0) step = f; set(mx, my, f); });
+  });
 })();

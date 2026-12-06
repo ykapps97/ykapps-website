@@ -78,8 +78,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 /* ---------- Navigation ---------- */
 .nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:28px}
 .mark{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#fff}
-.mark img{display:block;height:24px;width:auto}
-.mark-lg img{height:34px}
+.mark img{display:block;height:36px;width:36px}
+.mark-lg img{height:52px;width:52px}
 .links{display:flex;gap:6px;align-items:center}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:rgba(255,255,255,.88);text-decoration:none;font-family:var(--display);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
 .links a:hover,.links a[aria-current]{color:#fff}
